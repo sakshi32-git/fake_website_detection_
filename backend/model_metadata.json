@@ -1,0 +1,36 @@
+{
+  "model_type": "XGBoost",
+  "feature_columns": [
+    "url_length",
+    "has_ip_address",
+    "dot_count",
+    "https_flag",
+    "url_entropy",
+    "token_count",
+    "subdomain_count",
+    "query_param_count",
+    "tld_length",
+    "path_length",
+    "has_hyphen_in_domain",
+    "number_of_digits",
+    "tld_popularity",
+    "suspicious_file_extension",
+    "domain_name_length",
+    "percentage_numeric_chars"
+  ],
+  "label_mapping": {
+    "0": "VERIFY: check original dataset documentation",
+    "1": "VERIFY: check original dataset documentation"
+  },
+  "evaluation": {
+    "method": "GroupShuffleSplit by identical feature vectors",
+    "accuracy": 0.9993726146285355,
+    "roc_auc": 0.9999978452152628,
+    "train_rows": 81745,
+    "test_rows": 19127
+  },
+  "versions": {
+    "xgboost": "3.4.1",
+    "scikit_learn": "1.6.1"
+  }
+}
