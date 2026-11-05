@@ -70,21 +70,7 @@ flowchart TD
 
 ---
 
-## 3. Privacy Boundaries & Offline Capabilities
-
-| Pipeline Component | Execution Boundary | Internet / AI Required? | Sensitive Data Handling |
-| :--- | :--- | :--- | :--- |
-| **Document Parsing** | Local Backend | ❌ No (100% Offline) | Memory buffers and temporary sandboxed session |
-| **Entity Detection** | Local Backend | ❌ No (Regex + Formats) | Luhn check; raw values never logged |
-| **Metadata Inspection** | Local Backend | ❌ No (Local XML/PDF) | Alerts on author, comments, tracked changes |
-| **Document Redaction** | Local Backend | ❌ No (PyMuPDF / docx) | Destroys character streams in memory/file |
-| **Verification Audit** | Local Backend | ❌ No (Independent) | Asserts targeted strings are non-extractable |
-| **Privacy Reports** | Local Backend | ❌ No | Exposes masked previews only (no raw secrets) |
-| **Website Risk Analysis** | Server Proxy | ✅ Yes (Gemini API) | Server-side only; API key hidden from client |
-
----
-
-## 4. Features Detailed
+## 3. Features Detailed
 
 ### Feature A: Secure Backend Integration
 - Relocated Gemini API invocation from browser JavaScript to a hardened FastAPI endpoint (`/api/analyze-website`).
@@ -146,7 +132,7 @@ flowchart TD
 
 ---
 
-## 5. Directory Structure
+## 4. Directory Structure
 
 ```
 fake_website_detection_-master/
@@ -184,7 +170,7 @@ fake_website_detection_-master/
 
 ---
 
-## 6. Installation & Quick Start
+## 5. Installation & Quick Start
 
 ### Step 1: Install Dependencies
 Ensure Python 3.10+ is installed, then install requirements:
@@ -217,7 +203,7 @@ uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 
 ---
 
-## 7. API Reference
+## 6. API Reference
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -232,7 +218,7 @@ uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 
 ---
 
-## 8. Automated Testing
+## 7. Automated Testing
 
 All tests use synthetic, non-confidential mock data and run via PyTest:
 
@@ -246,11 +232,4 @@ python -m pytest tests/ -v
 - **`test_parser_and_redaction.py`**: Validates TXT, DOCX, and PDF parsing, genuine destructive stream redaction, and independent secondary verification.
 - **`test_api_endpoints.py`**: Validates health check, oversized file rejection (HTTP 413), unsupported file formats (HTTP 400), full scan-redact-download lifecycle, and input validation.
 
----
-
-## 9. Known Limitations & Future Roadmap
-
-1. **Scanned Images inside PDFs (OCR):** The current engine targets programmatic text streams and character glyphs. Bitmapped image scans without OCR layers require optical character recognition before text extraction.
-2. **Complex Password-Protected Files:** Encrypted documents require decryption credentials before local stream analysis can take place.
-3. **Forensic Recovery Boundaries:** While destructive stream redaction guarantees standard extraction tools cannot extract the targeted content, verification does not assert mathematical impossibility against low-level disk sector artifacts.
 
